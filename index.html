@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ELBAROUN Family</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html{
+    scroll-behavior:smooth;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* Background */
+.background{
+    position:fixed;
+    inset:0;
+    background:url("https://i.ibb.co/B584F2Qt/Gemini-Generated-Image-8zh3v58zh3v58zh3.webp")
+               center/cover no-repeat;
+    filter: blur(20px) brightness(0.55);
+    transform: scale(1.15);
+    z-index:-1;
+}
+
+/* Navbar */
+nav{
+    position:sticky;
+    top:0;
+    z-index:10;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter: blur(12px);
+}
+
+nav .logo-text{
+    color:#ffcc70;
+    font-size:24px;
+    letter-spacing:2px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:35px;
+}
+
+nav ul li a{
+    color:#ffffff;
+    text-decoration:none;
+    font-size:16px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ff4ecd;
+}
+
+/* Main */
+main{
+    padding:80px 20px;
+    display:flex;
+    justify-content:center;
+}
+
+.container{
+    max-width:1100px;
+    width:100%;
+}
+
+/* Main Card */
+.card{
+    background:rgba(255,255,255,0.08);
+    border-radius:22px;
+    padding:55px 65px;
+    text-align:center;
+    backdrop-filter: blur(18px);
+    box-shadow:0 0 45px rgba(0,0,0,0.6);
+    margin-bottom:70px;
+}
+
+.card img{
+    width:260px;
+    margin-bottom:25px;
+    filter: drop-shadow(0 0 25px rgba(255,78,205,0.6));
+}
+
+.card h2{
+    color:#ffffff;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#d1d5db;
+}
+
+/* Buttons */
+.buttons{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.buttons a{
+    text-decoration:none;
+    padding:14px 30px;
+    border-radius:30px;
+    font-size:16px;
+    color:white;
+    transition:0.3s;
+}
+
+.btn-baroun{
+    background:linear-gradient(135deg,#ff4ecd,#ffcc70);
+}
+
+.btn-north{
+    background:linear-gradient(135deg,#38bdf8,#6366f1);
+}
+
+.buttons a:hover{
+    transform:scale(1.05);
+    opacity:0.9;
+}
+
+/* Owners */
+.owners-title{
+    color:#ffcc70;
+    font-size:30px;
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.owners-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+
+/* Owner Card */
+.owner-card{
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:30px 20px;
+    text-align:center;
+    backdrop-filter: blur(15px);
+    box-shadow:0 0 30px rgba(0,0,0,0.6);
+    transition:0.4s;
+}
+
+.owner-card:hover{
+    transform:translateY(-8px);
+}
+
+.owner-card img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+    filter: drop-shadow(0 0 15px rgba(255,78,205,0.5));
+}
+
+.owner-card h4{
+    color:#ffffff;
+    font-size:18px;
+    margin-bottom:5px;
+}
+
+.owner-card span{
+    color:#d1d5db;
+    font-size:14px;
+}
+
+/* Watermark */
+.watermark{
+    position:fixed;
+    bottom:15px;
+    right:20px;
+    color:rgba(255,255,255,0.25);
+    font-size:14px;
+    letter-spacing:1px;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<nav>
+    <div class="logo-text">ELBAROUN</div>
+    <ul>
+        <li><a href="#owners">Owners</a></li>
+        <li><a href="#server">Server</a></li>
+    </ul>
+</nav>
+
+<main>
+<div class="container">
+
+    <!-- Main -->
+    <div id="server" class="card">
+        <img src="https://i.ibb.co/KpPRspwY/bc06e9c672f1ae335e7fa815058d44cf.webp">
+        <h2>Welcome to ELBAROUN Family</h2>
+        <p>Official family server with a smooth and clean design.</p>
+
+        <div class="buttons">
+            <a class="btn-baroun" href="https://discord.gg/eZe45gvj" target="_blank">
+                Join ELBAROUN Server
+            </a>
+            <a class="btn-north" href="https://discord.gg/thenorth" target="_blank">
+                Join The North Server
+            </a>
+        </div>
+    </div>
+
+    <!-- Owners -->
+    <h3 id="owners" class="owners-title">Owners & Management</h3>
+
+    <div class="owners-grid">
+
+        <div class="owner-card">
+            <img src="https://i.ibb.co/1G4k2QRb/288a634f830e3642d9e90218c52ad8ce.webp">
+            <h4>Hitham Elbaroun</h4>
+            <span>Owner</span>
+        </div>
+
+        <div class="owner-card">
+            <img src="https://i.ibb.co/qS42mSP/a-a4cbe1b1d8988d7835e78b70210cfda6.gif">
+            <h4>Joster Elbaroun</h4>
+            <span>GrandFather</span>
+        </div>
+
+        <div class="owner-card">
+            <img src="https://i.ibb.co/fd1tgb6W/ba9c23cca7be78b980d8157dccc2bfb5.webp">
+            <h4>Youssef Elbaroun</h4>
+            <span>GrandFather</span>
+        </div>
+
+        <div class="owner-card">
+            <img src="https://i.ibb.co/0pkYBg7j/bcebacec61fcba697e73ecbd1f8e3503.webp">
+            <h4>Younes Elbaroun</h4>
+            <span>GrandFather</span>
+        </div>
+
+    </div>
+
+</div>
+</main>
+
+<div class="watermark">by : Mafia</div>
+
+</body>
+</html>
