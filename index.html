@@ -1,271 +1,203 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>ELBAROUN Family</title>
+<title>عائله البارون | ELBAROUN Family</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 
 <style>
-html{
-    scroll-behavior:smooth;
+:root {
+    --gold: #ffcc70;
+    --pink: #ff4ecd;
+    --dark: #0a0a0a;
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:"Poppins", Arial, sans-serif;
+*{ margin:0; padding:0; box-sizing:border-box; font-family: "Cairo", sans-serif; }
+
+body { background-color: var(--dark); color: white; overflow-x: hidden; }
+
+/* --- شاشة الترحيب --- */
+#intro {
+    position: fixed; inset: 0; background: #000; z-index: 2000;
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; text-align: center; padding: 25px;
+    transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-body{
-    min-height:100vh;
-    overflow-x:hidden;
+#intro img { width: 180px; margin-bottom: 30px; filter: drop-shadow(0 0 20px var(--pink)); }
+
+#typing-text {
+    max-width: 800px; font-size: 22px; color: var(--gold);
+    line-height: 1.8; min-height: 150px; font-weight: 700;
 }
 
-/* Background */
-.background{
-    position:fixed;
-    inset:0;
-    background:url("https://i.ibb.co/B584F2Qt/Gemini-Generated-Image-8zh3v58zh3v58zh3.webp")
-               center/cover no-repeat;
-    filter: blur(20px) brightness(0.55);
-    transform: scale(1.15);
-    z-index:-1;
+#enter-btn {
+    margin-top: 50px; padding: 18px 70px;
+    background: linear-gradient(135deg, var(--gold), #b8860b);
+    color: #000; font-weight: 900; border: none; border-radius: 50px;
+    cursor: pointer; font-size: 20px; display: none;
+    box-shadow: 0 0 40px rgba(255, 204, 112, 0.5);
+    animation: buttonEntrance 1s ease-out, pulseBtn 2s infinite;
 }
 
-/* Navbar */
-nav{
-    position:sticky;
-    top:0;
-    z-index:10;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 60px;
-    background:rgba(0,0,0,0.35);
-    backdrop-filter: blur(12px);
+@keyframes buttonEntrance { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+@keyframes pulseBtn { 0% { box-shadow: 0 0 20px var(--gold); } 50% { box-shadow: 0 0 50px var(--gold); transform: scale(1.05); } 100% { box-shadow: 0 0 20px var(--gold); } }
+
+/* --- الموقع --- */
+.background {
+    position: fixed; inset: 0;
+    background: url("https://i.ibb.co/B584F2Qt/Gemini-Generated-Image-8zh3v58zh3v58zh3.webp") center/cover no-repeat;
+    filter: blur(15px) brightness(0.2); z-index: -1;
 }
 
-nav .logo-text{
-    color:#ffcc70;
-    font-size:24px;
-    letter-spacing:2px;
+nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px; background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(15px); border-bottom: 1px solid var(--gold);
 }
 
-nav ul{
-    list-style:none;
-    display:flex;
-    gap:35px;
+nav ul { display: flex; list-style: none; gap: 40px; }
+nav ul li a { color: white; text-decoration: none; font-size: 19px; font-weight: 700; cursor: pointer; transition: 0.4s; }
+nav ul li a:hover, nav ul li a.active { color: var(--pink); }
+
+.page { display: none; padding: 60px 20px; animation: slideUp 0.8s ease forwards; }
+.page.active { display: block; }
+
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- تصميم الحقوق الجديد --- */
+.home-footer {
+    margin-top: 80px;
+    padding: 30px;
+    border-top: 1px solid rgba(255, 204, 112, 0.1);
+    text-align: center;
 }
 
-nav ul li a{
-    color:#ffffff;
-    text-decoration:none;
-    font-size:16px;
-    transition:0.3s;
-}
+.rights-text { color: rgba(255, 255, 255, 0.6); font-size: 16px; margin-bottom: 8px; font-weight: 700; }
+.dev-text { color: var(--gold); font-size: 14px; opacity: 0.8; }
 
-nav ul li a:hover{
-    color:#ff4ecd;
-}
-
-/* Main */
-main{
-    padding:80px 20px;
-    display:flex;
-    justify-content:center;
-}
-
-.container{
-    max-width:1100px;
-    width:100%;
-}
-
-/* Main Card */
-.card{
-    background:rgba(255,255,255,0.08);
-    border-radius:22px;
-    padding:55px 65px;
-    text-align:center;
-    backdrop-filter: blur(18px);
-    box-shadow:0 0 45px rgba(0,0,0,0.6);
-    margin-bottom:70px;
-}
-
-.card img{
-    width:260px;
-    margin-bottom:25px;
-    filter: drop-shadow(0 0 25px rgba(255,78,205,0.6));
-}
-
-.card h2{
-    color:#ffffff;
-    margin-bottom:10px;
-}
-
-.card p{
-    color:#d1d5db;
-}
-
-/* Buttons */
-.buttons{
-    display:flex;
-    gap:20px;
-    justify-content:center;
-    flex-wrap:wrap;
-    margin-top:30px;
-}
-
-.buttons a{
-    text-decoration:none;
-    padding:14px 30px;
-    border-radius:30px;
-    font-size:16px;
-    color:white;
-    transition:0.3s;
-}
-
-.btn-baroun{
-    background:linear-gradient(135deg,#ff4ecd,#ffcc70);
-}
-
-.btn-north{
-    background:linear-gradient(135deg,#38bdf8,#6366f1);
-}
-
-.buttons a:hover{
-    transform:scale(1.05);
-    opacity:0.9;
-}
-
-/* Owners */
-.owners-title{
-    color:#ffcc70;
-    font-size:30px;
-    text-align:center;
-    margin-bottom:45px;
-}
-
-.owners-grid{
-    display:grid;
-    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-    gap:30px;
-}
-
-/* Owner Card */
-.owner-card{
-    background:rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:30px 20px;
-    text-align:center;
-    backdrop-filter: blur(15px);
-    box-shadow:0 0 30px rgba(0,0,0,0.6);
-    transition:0.4s;
-}
-
-.owner-card:hover{
-    transform:translateY(-8px);
-}
-
-.owner-card img{
-    width:120px;
-    height:120px;
-    border-radius:50%;
-    object-fit:cover;
-    margin-bottom:15px;
-    filter: drop-shadow(0 0 15px rgba(255,78,205,0.5));
-}
-
-.owner-card h4{
-    color:#ffffff;
-    font-size:18px;
-    margin-bottom:5px;
-}
-
-.owner-card span{
-    color:#d1d5db;
-    font-size:14px;
-}
-
-/* Watermark */
-.watermark{
-    position:fixed;
-    bottom:15px;
-    right:20px;
-    color:rgba(255,255,255,0.25);
-    font-size:14px;
-    letter-spacing:1px;
-    pointer-events:none;
-}
+/* --- الإدارة والممتلكات --- */
+.leader-card { text-align: center; background: rgba(255, 255, 255, 0.05); padding: 50px; border-radius: 40px; border: 2px solid var(--gold); max-width: 420px; margin: 0 auto 60px; position: relative; transition: 0.5s; }
+.leader-card::before { content: '👑 Family Owner'; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); background: var(--gold); color: black; padding: 6px 25px; border-radius: 20px; font-weight: 900; }
+.leader-card img { width: 180px; height: 180px; border-radius: 50%; border: 4px solid var(--gold); }
+.sub-owners-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+.owner-card { background: rgba(255,255,255,0.03); border-radius: 25px; padding: 30px; text-align: center; border: 1px solid rgba(255,255,255,0.1); transition: 0.4s; }
+.owner-card:hover { transform: translateY(-10px); border-color: var(--pink); }
+.owner-card img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--pink); margin-bottom: 15px; }
+.assets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; }
+.asset-box { border-radius: 25px; overflow: hidden; border: 2px solid rgba(255,255,255,0.1); transition: 0.5s; }
+.asset-box img { width: 100%; display: block; }
+.asset-box:hover { transform: scale(1.03); border-color: var(--gold); }
 </style>
 </head>
-
 <body>
+
+<audio id="typeSound" src="https://assets.mixkit.co/active_storage/sfx/2552/2552-preview.mp3" preload="auto"></audio>
+<audio id="hoverSound" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
+
+<div id="intro">
+    <img src="https://i.ibb.co/KpPRspwY/bc06e9c672f1ae335e7fa815058d44cf.webp">
+    <div id="typing-text"></div>
+    <button id="enter-btn" onclick="startSite()">دخول الموقع</button>
+</div>
 
 <div class="background"></div>
 
 <nav>
-    <div class="logo-text">ELBAROUN</div>
+    <div style="color: var(--gold); font-size: 24px; font-weight: 900;">ELBAROUN</div>
     <ul>
-        <li><a href="#owners">Owners</a></li>
-        <li><a href="#server">Server</a></li>
+        <li><a onclick="showPage('home')" id="nav-home" class="active hover-trigger">الرئيسية</a></li>
+        <li><a onclick="showPage('owners')" id="nav-owners" class="hover-trigger">القيادة</a></li>
+        <li><a onclick="showPage('assets')" id="nav-assets" class="hover-trigger">الممتلكات</a></li>
     </ul>
 </nav>
 
-<main>
-<div class="container">
-
-    <!-- Main -->
-    <div id="server" class="card">
-        <img src="https://i.ibb.co/KpPRspwY/bc06e9c672f1ae335e7fa815058d44cf.webp">
-        <h2>Welcome to ELBAROUN Family</h2>
-        <p>Official family server with a smooth and clean design.</p>
-
-        <div class="buttons">
-            <a class="btn-baroun" href="https://discord.gg/eZe45gvj" target="_blank">
-                Join ELBAROUN Server
-            </a>
-            <a class="btn-north" href="https://discord.gg/thenorth" target="_blank">
-                Join The North Server
-            </a>
+<main style="max-width: 1300px; margin: auto; padding: 20px;">
+    
+    <div id="home" class="page active">
+        <div style="text-align: center; padding: 100px 20px 0;">
+            <img src="https://i.ibb.co/KpPRspwY/bc06e9c672f1ae335e7fa815058d44cf.webp" style="width: 250px; margin-bottom: 30px;">
+            <h1 style="font-size: 60px; color: var(--gold); font-weight: 900;">عائلة البارون</h1>
+            <p style="font-size: 24px; color: #ccc; margin-bottom: 40px;">القوة في الاتحاد، والصبر في المواجهة.</p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <a href="https://discord.gg/eZe45gvj" target="_blank" class="hover-trigger" style="background: var(--pink); color: white; padding: 18px 50px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 20px;">انضم للعائلة</a>
+                <a href="https://discord.gg/thenorth" target="_blank" class="hover-trigger" style="background: #38bdf8; color: white; padding: 18px 50px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 20px;">سيرفر ذا نورث</a>
+            </div>
         </div>
+
+        <footer class="home-footer">
+            <div class="rights-text">جميع الحقوق محفوظة Elbaroun © 🛡️</div>
+            <div class="dev-text">By Mafia 👨‍💻</div>
+        </footer>
     </div>
 
-    <!-- Owners -->
-    <h3 id="owners" class="owners-title">Owners & Management</h3>
-
-    <div class="owners-grid">
-
-        <div class="owner-card">
+    <div id="owners" class="page">
+        <div class="leader-card hover-trigger">
             <img src="https://i.ibb.co/1G4k2QRb/288a634f830e3642d9e90218c52ad8ce.webp">
-            <h4>Hitham Elbaroun</h4>
-            <span>Owner</span>
+            <h2 style="font-size: 34px; color: var(--gold); margin-top: 15px;">Hitham Elbaroun</h2>
+            <p>THE LEADER</p>
         </div>
-
-        <div class="owner-card">
-            <img src="https://i.ibb.co/qS42mSP/a-a4cbe1b1d8988d7835e78b70210cfda6.gif">
-            <h4>Joster Elbaroun</h4>
-            <span>GrandFather</span>
+        <div class="sub-owners-grid">
+            <div class="owner-card hover-trigger"><img src="https://i.ibb.co/gbdnSDXx/44edba2e87c03c9b5eb6851fe6e5e7b1.webp"><h4>Tasneem Elbaroun</h4><span>Grandmother</span></div>
+            <div class="owner-card hover-trigger"><img src="https://i.ibb.co/qS42mSP/a-a4cbe1b1d8988d7835e78b70210cfda6.gif"><h4>Joster Elbaroun</h4><span>GrandFather</span></div>
+            <div class="owner-card hover-trigger"><img src="https://i.ibb.co/fd1tgb6W/ba9c23cca7be78b980d8157dccc2bfb5.webp"><h4>Youssef Elbaroun</h4><span>GrandFather</span></div>
+            <div class="owner-card hover-trigger"><img src="https://i.ibb.co/0pkYBg7j/bcebacec61fcba697e73ecbd1f8e3503.webp"><h4>Younes Elbaroun</h4><span>GrandFather</span></div>
         </div>
-
-        <div class="owner-card">
-            <img src="https://i.ibb.co/fd1tgb6W/ba9c23cca7be78b980d8157dccc2bfb5.webp">
-            <h4>Youssef Elbaroun</h4>
-            <span>GrandFather</span>
-        </div>
-
-        <div class="owner-card">
-            <img src="https://i.ibb.co/0pkYBg7j/bcebacec61fcba697e73ecbd1f8e3503.webp">
-            <h4>Younes Elbaroun</h4>
-            <span>GrandFather</span>
-        </div>
-
     </div>
 
-</div>
+    <div id="assets" class="page">
+        <h2 style="text-align: center; color: var(--gold); margin-bottom: 50px; font-size: 40px;">ممتلكات العائلة</h2>
+        <div class="assets-grid">
+            <div class="asset-box hover-trigger"><img src="https://i.ibb.co/j0VgcXG/mta-screen-2026-01-02-16-30-21.webp"></div>
+            <div class="asset-box hover-trigger"><img src="https://i.ibb.co/HDNd6WP6/mta-screen-2026-01-02-16-30-01.webp"></div>
+            <div class="asset-box hover-trigger"><img src="https://i.ibb.co/RtXDZ94/mta-screen-2026-01-02-16-51-23.webp"></div>
+        </div>
+    </div>
 </main>
 
-<div class="watermark">by : Mafia</div>
+<script>
+    const typeSnd = document.getElementById('typeSound');
+    const hoverSnd = document.getElementById('hoverSound');
+    const text = "عائلة البارون هي عائلة عانت الكثير أثناء بدايتها وعانت من مخربين ولكن الحمد لله وبفضله أصبحت أفضل عائلة في سيرفر ذا نورث وصارت تمتلك شهرة كبيرة لم نكن نتخيلها من قبل.. بفضل الله وصبره أصبحنا أفضل عائلة بذا نورث.\n\nتحيا ELBAROUN";
+    let index = 0;
+
+    function typeWriter() {
+        if (index < text.length) {
+            document.getElementById("typing-text").innerHTML += text.charAt(index);
+            typeSnd.currentTime = 0;
+            typeSnd.play().catch(()=>{}); 
+            index++;
+            setTimeout(typeWriter, 40); 
+        } else {
+            document.getElementById('enter-btn').style.display = 'block';
+        }
+    }
+    
+    setTimeout(typeWriter, 1200);
+
+    function startSite() {
+        const intro = document.getElementById('intro');
+        intro.style.opacity = '0';
+        intro.style.transform = 'translateY(-100%)';
+        setTimeout(() => intro.style.display = 'none', 1000);
+    }
+
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+        document.getElementById('nav-' + pageId).classList.add('active');
+    }
+
+    document.querySelectorAll('.hover-trigger').forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            hoverSnd.currentTime = 0;
+            hoverSnd.play().catch(()=>{});
+        });
+    });
+</script>
 
 </body>
 </html>
